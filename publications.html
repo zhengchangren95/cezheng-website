@@ -54,9 +54,9 @@
     .toggle-btn:hover {
       background-color: #e8e8e8;
     }
-    /* Preprint内容默认隐藏 */
+    /* Preprint内容默认展开 */
     #preprint-content {
-      display: none;
+      display: block;
     }
   </style>
 </head>
@@ -77,9 +77,23 @@
       <h2>发表论文</h2>
 
       <!-- Preprint 折叠模块 -->
-      <button class="toggle-btn" onclick="togglePreprint()">Show Preprints</button>
+      <button class="toggle-btn" onclick="togglePreprint()" aria-expanded="true" aria-controls="preprint-content">Hide Preprints</button>
       <div id="preprint-content">
-        <h3 class="pub-year">Preprint (2025)</h3>
+        <h3 class="pub-year">Preprint</h3>
+        <div class="pub-item">
+          <span class="pub-tag">Preprint</span>
+          <strong>MoVelo: World-Grounded Human Motion Recovery with Feedback from Conditional Velocity Field</strong>.
+          <a href="https://dali936.github.io/" target="_blank" rel="noopener noreferrer" class="author-link">Da Li</a>,
+          <a href="https://github.com/xunshuyang" target="_blank" rel="noopener noreferrer" class="author-link">Xunshu Yang</a>,
+          Jiping Jin,
+          <a href="https://ming1993li.github.io/" target="_blank" rel="noopener noreferrer" class="author-link">Ming Li</a>,
+          <strong style="color: #1E3A8A;">Ce Zheng（通讯）</strong>.
+          arXiv, 2026.
+          <a href="https://arxiv.org/pdf/2611.37331v1" target="_blank" rel="noopener noreferrer" class="pub-link">[paper]</a>
+          <a href="https://dali936.github.io/Movelo-page/" target="_blank" rel="noopener noreferrer" class="pub-link">[project page]</a>
+        </div>
+
+
         <div class="pub-item">
           <span class="pub-tag">Preprint</span>
           <strong>SceneAdapt: Scene-aware Adaptation of Human Motion Diffusion</strong>.
@@ -96,6 +110,35 @@
           <a href="https://sceneadapt.github.io/" target="_blank" class="pub-link">[project page]</a>
         </div>
       </div>
+
+      <!-- 2027年论文 -->
+      <h3 class="pub-year">2027</h3>
+      <div class="pub-item">
+        <span class="pub-tag">AAAI 2027</span>
+        <strong>UniMoFlow: Grounding Instruction-Driven 3D Human Motion Editing in Generation</strong>.
+        <a href="https://scholar.google.com/citations?user=53jAh0sAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer" class="author-link">Yilei Hua</a>,
+        Beibei Jing,
+        <strong style="color: #1E3A8A;">Ce Zheng</strong>,
+        <a href="https://hyzhouboy.github.io/" target="_blank" rel="noopener noreferrer" class="author-link">Hanyu Zhou</a>,
+        Yawei Luo,
+        <a href="https://weiyang-hust.github.io/" target="_blank" rel="noopener noreferrer" class="author-link">Wei Yang</a>.
+        The Forty-First AAAI Conference on Artificial Intelligence (AAAI), 2027.
+        <a href="https://arxiv.org/pdf/2608.09143" target="_blank" rel="noopener noreferrer" class="pub-link">[paper]</a>
+        <a href="https://yilei-hua.github.io/UniMoFlow/" target="_blank" rel="noopener noreferrer" class="pub-link">[project page]</a>
+      </div>
+      <div class="pub-item">
+        <span class="pub-tag">WACV 2027</span>
+        <strong>MVInter: Multi-View Human Mesh Recovery for Close Interactions</strong>.
+        <a href="https://yijie-li2022.github.io/" target="_blank" rel="noopener noreferrer" class="author-link">Yijie Li</a>,
+        <strong style="color: #1E3A8A;">Ce Zheng (Project Lead)</strong>,
+        Yijie He,
+        Hewei Wang,
+        <a href="https://www.laszlojeni.com/" target="_blank" rel="noopener noreferrer" class="author-link">Laszlo A. Jeni</a>.
+        IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2027.
+        <span class="pub-link" aria-disabled="true">[paper]</span>
+        <span class="pub-link" aria-disabled="true">[project page]</span>
+      </div>
+
 
       <!-- 2026年论文 -->
       <h3 class="pub-year">2026</h3>
@@ -433,12 +476,14 @@
     function togglePreprint() {
       const content = document.getElementById("preprint-content");
       const btn = document.querySelector(".toggle-btn");
-      if (content.style.display === "none") {
+      if (window.getComputedStyle(content).display === "none") {
         content.style.display = "block";
         btn.textContent = "Hide Preprints";
+        btn.setAttribute("aria-expanded", "true");
       } else {
         content.style.display = "none";
         btn.textContent = "Show Preprints";
+        btn.setAttribute("aria-expanded", "false");
       }
     }
 
