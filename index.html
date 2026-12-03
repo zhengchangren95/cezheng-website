@@ -31,50 +31,6 @@
       font-weight: bold;
     }
     
-    /* Tooltip 容器 */
-    .tooltip {
-      position: relative;
-      cursor: help; /* 鼠标悬停时显示问号光标，暗示可交互 */
-      /* border-bottom: 1px dotted #666; /* 可选：加下划线提示 */ */
-    }
-    
-    /* Tooltip 提示框 */
-    .tooltip .tooltiptext {
-      visibility: hidden;
-      width: max-content;
-      background-color: #333;
-      color: #fff;
-      text-align: center;
-      border-radius: 4px;
-      padding: 4px 8px;
-      position: absolute;
-      z-index: 1000;
-      bottom: 125%; /* 显示在上方 */
-      left: 50%;
-      transform: translateX(-50%);
-      opacity: 0;
-      transition: opacity 0.2s ease-in-out;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-    
-    /* 悬停时显示 */
-    .tooltip:hover .tooltiptext {
-      visibility: visible;
-      opacity: 1;
-    }
-    
-    /* 小三角箭头（可选） */
-    .tooltip .tooltiptext::after {
-      content: "";
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      margin-left: -5px;
-      border-width: 5px;
-      border-style: solid;
-      border-color: #333 transparent transparent transparent;
-    }
   </style>
 </head>
 <body>
@@ -118,7 +74,7 @@
     <div class="content">
       <h2>个人简介</h2>
       <p>
-        现为华中科技大学人工智能与自动化学院<span class="tooltip" style="font-weight: bold; color: #d32f2f;">讲师<span class="tooltiptext"> </span></span>，入选湖北省“百人计划”项目。
+        现为华中科技大学人工智能与自动化学院<span style="font-weight: bold; color: #d32f2f;">讲师</span>，入选湖北省“百人计划”项目。
         主要研究方向为计算机视觉与具身智能。
         于2024年4月-2025年12月在美国卡内基梅隆大学担任博士后。博士毕业于美国中佛罗里达大学计算机视觉中心(UCF-CRCV)，导师为<a href="https://www.crcv.ucf.edu/chenchen/index.html" style="font-size:16px">Prof. Chen Chen</a>。
         截止2026年4月,共计19篇论文发表于CVPR、ICCV、NeruIPS等国际顶级会议和期刊,谷歌学术引用超3500次，其中一作引用量超2500次。
